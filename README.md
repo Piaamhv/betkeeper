@@ -2,7 +2,13 @@
 
 An [eve](https://eve.dev) agent that turns product decisions into bets, remembers the review date, and comes back to score them.
 
-Built for the [eve Builder Challenge](https://eve.dev/challenge) (due 11 December 2026). Nothing in this repository submits the entry. A public post on X that tags [@eve](https://x.com/eve) and mentions the Builder Challenge is still required.
+Built by [Payam Hoveidi](https://github.com/Piaamhv) for the [eve Builder Challenge](https://eve.dev/challenge) (due 11 December 2026). Submitting the entry still requires a public X post that tags [@eve](https://x.com/eve) and mentions the Builder Challenge.
+
+## Demo
+
+[Demo video](VIDEO_URL_HERE)
+
+The 90–120 second walkthrough shows a due review, a scored miss, an iterate (not a kill), and a new bet. The video link will be added once the demo is uploaded.
 
 ## The problem
 
@@ -17,7 +23,7 @@ Tell Betkeeper what you decided. It stores a structured bet:
 - kill criterion
 - review date (default timezone `Europe/Berlin`)
 
-On the review date, a one-time [dynamic schedule](https://eve.dev/docs/dynamic-schedules) marks the bet due (the reminder is durable; on Vercel Hobby the JSON ledger is not, unless you add storage). A daily scan at 08:00 Europe/Berlin does the same for anything overdue. In the next conversation the agent leads with due reviews, records evidence, scores the bet (automatically when the metric is numeric), and asks whether to continue, iterate, or kill. **Killing a bet requires human approval.** The agent never changes a production system by itself.
+On the review date, a one-time [dynamic schedule](https://eve.dev/docs/dynamic-schedules) marks the bet due (the reminder is durable; on Vercel Hobby the JSON ledger is not, unless you add storage). A daily scan at 08:00 Europe/Berlin does the same for anything overdue. In the next conversation the agent leads with due reviews, records evidence, scores the bet (a numeric threshold comparison, not causal proof), and asks whether to continue, iterate, or kill. **Killing a bet requires human approval.** The agent never changes a production system by itself.
 
 ## Why this uses eve
 
@@ -40,6 +46,7 @@ npm install
 cp .env.example .env   # only if you need a local key
 npm run seed           # loads four sample bets into data/bets.json
 npm test
+npm run demo           # replays the sample review against the real ledger
 npx eve dev --no-ui    # or: npm exec -- eve dev
 ```
 
@@ -70,6 +77,7 @@ agent/
 data/seed-bets.json
 evals/              optional live eval
 tests/              deterministic unit tests
+scripts/demo-session.ts
 ```
 
 ## Persistence
