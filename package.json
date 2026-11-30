@@ -1,0 +1,33 @@
+{
+  "name": "betkeeper",
+  "version": "0.0.0",
+  "type": "module",
+  "imports": {
+    "#*": "./agent/*",
+    "#evals/*": "./evals/*"
+  },
+  "scripts": {
+    "build": "eve build",
+    "deploy": "eve deploy",
+    "dev": "eve dev",
+    "eval": "eve eval",
+    "start": "eve start",
+    "typecheck": "tsc",
+    "test": "node --experimental-strip-types --test tests/**/*.test.ts",
+    "seed": "node --experimental-strip-types scripts/load-seed.ts"
+  },
+  "dependencies": {
+    "@vercel/connect": "2.7.0",
+    "ai": "^7.0.172",
+    "eve": "^1.6.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.x",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "description": "Betkeeper \u2014 a durable eve agent that records product bets and comes back to score them."
+}

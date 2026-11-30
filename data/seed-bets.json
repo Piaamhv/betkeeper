@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "bets": [
+    {
+      "id": "bet_onboarding40",
+      "title": "Onboarding tooltip lifts activation to 40%",
+      "hypothesis": "A one-line tooltip on the first dashboard visit will lift 7-day activation from 32% to at least 40%, because new users currently miss the 'create workspace' button.",
+      "metric": "7-day activation rate",
+      "direction": "reach",
+      "threshold": "40%",
+      "thresholdValue": 40,
+      "baseline": "32%",
+      "killCriterion": "Roll the tooltip back if activation is still under 35% after 14 days.",
+      "reviewAt": "2026-11-29T09:00:00Z",
+      "timezone": "Europe/Berlin",
+      "owner": "Payam",
+      "status": "due",
+      "evidence": [],
+      "createdAt": "2026-11-15T09:00:00Z",
+      "updatedAt": "2026-11-29T09:00:00Z"
+    },
+    {
+      "id": "bet_social_login",
+      "title": "Removing social login won't tank signups",
+      "hypothesis": "Dropping Google/Apple buttons will not cut signup conversion by more than 5 relative percent, because most new users already use email.",
+      "metric": "signup conversion rate",
+      "direction": "stay_below",
+      "threshold": "5% relative drop",
+      "thresholdValue": 5,
+      "baseline": "8.0% conversion",
+      "killCriterion": "Put social login back if the relative drop is greater than 5% after 21 days.",
+      "reviewAt": "2026-12-14T09:00:00Z",
+      "timezone": "Europe/Berlin",
+      "owner": "Payam",
+      "status": "open",
+      "evidence": [
+        {
+          "at": "2026-11-28T09:00:00Z",
+          "note": "First week after change: conversion 7.7% vs 8.0% baseline (about 3.8% relative drop).",
+          "value": 3.8,
+          "source": "analytics weekly"
+        }
+      ],
+      "createdAt": "2026-11-21T09:00:00Z",
+      "updatedAt": "2026-11-28T09:00:00Z"
+    },
+    {
+      "id": "bet_pricing_banner",
+      "title": "Annual-plan banner lifts annual mix to 25%",
+      "hypothesis": "A comparison banner on the pricing page will move annual-plan mix from 14% to at least 25% in four weeks.",
+      "metric": "annual plan mix",
+      "direction": "reach",
+      "threshold": "25%",
+      "thresholdValue": 25,
+      "baseline": "14%",
+      "killCriterion": "Remove the banner if mix is still under 18% at review, or if monthly churn rises.",
+      "reviewAt": "2026-11-23T09:00:00Z",
+      "timezone": "Europe/Berlin",
+      "owner": "Payam",
+      "status": "missed",
+      "evidence": [
+        {
+          "at": "2026-11-23T09:00:00Z",
+          "note": "Mix landed at 16% after 28 days.",
+          "value": 16,
+          "source": "billing export"
+        }
+      ],
+      "verdict": {
+        "at": "2026-11-23T09:00:00Z",
+        "result": "missed",
+        "rationale": "16% is below the 25% threshold and also below the 18% kill line.",
+        "observedValue": 16
+      },
+      "createdAt": "2026-10-26T09:00:00Z",
+      "updatedAt": "2026-11-23T09:00:00Z"
+    },
+    {
+      "id": "bet_empty_state",
+      "title": "Empty-state checklist cuts time-to-first-value",
+      "hypothesis": "A three-step empty state will cut median time-to-first-value from 9 minutes to 6 minutes or less.",
+      "metric": "median time-to-first-value (minutes)",
+      "direction": "decrease",
+      "threshold": "6 minutes",
+      "thresholdValue": 6,
+      "baseline": "9 minutes",
+      "killCriterion": "Revert if median time stays above 8 minutes after 10 days.",
+      "reviewAt": "2026-11-10T09:00:00Z",
+      "timezone": "Europe/Berlin",
+      "owner": "Payam",
+      "status": "kept",
+      "evidence": [
+        {
+          "at": "2026-11-10T09:00:00Z",
+          "note": "Median TTFV was 5.4 minutes over the review window.",
+          "value": 5.4,
+          "source": "product analytics"
+        }
+      ],
+      "verdict": {
+        "at": "2026-11-10T09:00:00Z",
+        "result": "kept",
+        "rationale": "5.4 minutes is under the 6-minute threshold.",
+        "observedValue": 5.4
+      },
+      "createdAt": "2026-10-31T09:00:00Z",
+      "updatedAt": "2026-11-10T09:00:00Z"
+    }
+  ]
+}
