@@ -23,7 +23,7 @@ It does not change production systems. It keeps the ledger honest.
 - **Usefulness:** this is a real PM habit gap, including for Payam. The demo uses concrete product bets, not a toy weather tool.
 - **Technical complexity:** the core loop uses eve's distinctive features (dynamic schedules, a daily schedule, typed tools, a skill, and HITL approval), not just a prompt over a chat UI.
 - **Creativity:** current public entries are an agent factory, a multi-agent crew, and Telegram automation. Official templates are chat, coding, Slack, incidents, marketing, commerce. A bet ledger that waits and comes back is a different shape.
-- **Honesty:** decision logs already exist as documents. The novel part is the durable review loop on eve, not the invention of "write down assumptions."
+- **Honesty:** decision logs already exist as documents. The novel part is the scheduled review loop on eve, not the invention of "write down assumptions." Automatic scoring is a threshold comparison, not causal proof. On Vercel Hobby the JSON ledger is ephemeral unless durable storage is added.
 
 ## Why it might not win
 

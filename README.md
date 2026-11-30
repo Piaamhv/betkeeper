@@ -17,7 +17,7 @@ Tell Betkeeper what you decided. It stores a structured bet:
 - kill criterion
 - review date (default timezone `Europe/Berlin`)
 
-On the review date, a durable one-time [dynamic schedule](https://eve.dev/docs/dynamic-schedules) marks the bet due. A daily scan at 08:00 Europe/Berlin does the same for anything overdue. In the next conversation the agent leads with due reviews, records evidence, scores the bet (automatically when the metric is numeric), and asks whether to continue, iterate, or kill. **Killing a bet requires human approval.** The agent never changes a production system by itself.
+On the review date, a one-time [dynamic schedule](https://eve.dev/docs/dynamic-schedules) marks the bet due (the reminder is durable; on Vercel Hobby the JSON ledger is not, unless you add storage). A daily scan at 08:00 Europe/Berlin does the same for anything overdue. In the next conversation the agent leads with due reviews, records evidence, scores the bet (automatically when the metric is numeric), and asks whether to continue, iterate, or kill. **Killing a bet requires human approval.** The agent never changes a production system by itself.
 
 ## Why this uses eve
 
@@ -74,7 +74,9 @@ tests/              deterministic unit tests
 
 ## Persistence
 
-The ledger is a JSON file. Locally it lives at `data/bets.json`. On Vercel the serverless filesystem is ephemeral, so the default path is `/tmp/betkeeper-bets.json`. The review **schedule payload** still carries `betId` and `title`, so a due review can be reconstructed if the file was reset. For a longer-lived hosted demo, set `BETKEEPER_DATA_PATH` to durable storage, or swap the store later (Vercel Blob, Postgres) on the free tier only.
+The ledger is a JSON file. Locally it lives at `data/bets.json` and survives restarts.
+
+On Vercel, the default path is `/tmp/betkeeper-bets.json`, which is **ephemeral**. After a cold reset the ledger can disappear. The review schedule payload still carries `betId` and `title`, so the agent can mark a skeletal due record — not a full reconstruction of hypothesis, evidence, or thresholds. Treat a Hobby deploy as a demo unless you point `BETKEEPER_DATA_PATH` at durable storage, or later swap in Blob/Postgres on a free tier, with no payment card.
 
 ## Security
 

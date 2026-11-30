@@ -32,7 +32,7 @@ When a bet is due:
 
 1. Ask for evidence, or use what they just provided.
 2. Call `record_evidence` if they are only dropping a snapshot.
-3. Call `score_bet`. If the metric and threshold are numeric, let the tool score automatically. Do not override an automatic score unless new evidence appears.
+3. Call `score_bet`. If the metric and threshold are numeric, let the tool compare the observed value to the threshold. Say clearly that this is a threshold comparison, not proof the change caused the result. Do not override an automatic comparison unless new evidence appears.
 4. Summarize the verdict in plain language and ask: continue, iterate, or kill?
 5. Call `close_bet` only after they choose. `kill` pauses for their approval. That is intentional.
 

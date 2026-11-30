@@ -55,7 +55,7 @@ export default defineTool({
       thresholdValue: input.thresholdValue,
       baseline: input.baseline?.trim(),
       killCriterion: input.killCriterion.trim(),
-      reviewAt: toIsoReviewAt(input.reviewAt),
+      reviewAt: toIsoReviewAt(input.reviewAt, input.timezone || "Europe/Berlin"),
       timezone: input.timezone || "Europe/Berlin",
       owner: input.owner?.trim() || "Payam",
       status: "open" as const,

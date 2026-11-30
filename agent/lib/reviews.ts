@@ -7,7 +7,7 @@ export async function scheduleBetReview(bet: Bet): Promise<string | undefined> {
   try {
     const client = await schedules(betReviews);
     const created = await client.create({
-      name: scheduleDisplayName(bet.title),
+      name: scheduleDisplayName(bet.title, bet.id),
       expression: {
         type: "single",
         at: toScheduleAt(bet.reviewAt),

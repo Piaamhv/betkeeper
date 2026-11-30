@@ -56,7 +56,7 @@ export default defineTool({
     if (newHypothesis) bet.hypothesis = newHypothesis.trim();
     if (newThreshold) bet.threshold = newThreshold.trim();
     if (newThresholdValue !== undefined) bet.thresholdValue = newThresholdValue;
-    bet.reviewAt = toIsoReviewAt(newReviewAt);
+    bet.reviewAt = toIsoReviewAt(newReviewAt, bet.timezone);
     bet.status = "iterating";
     bet.updatedAt = now;
     const scheduleName = await scheduleBetReview(bet);

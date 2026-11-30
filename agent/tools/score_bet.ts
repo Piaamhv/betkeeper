@@ -25,28 +25,32 @@ export default defineTool({
     if (!bet) {
       return { ok: false, error: `No bet matched "${idOrTitle}".` };
     }
-    const value = observedValue ?? latestNumericEvidence(bet);
     if (observedValue !== undefined || note) {
       bet.evidence.push({
         at: nowIso(),
-        note: (note ?? "Scored during review.").trim(),
+        note: (note ?? "Evidence recorded during scoring.").trim(),
         value: observedValue,
       });
+      bet.updatedAt = nowIso();
+      await upsertBet(bet);
     }
+    const value = observedValue ?? latestNumericEvidence(bet);
     const automatic = autoVerdict(bet.direction, bet.thresholdValue, value);
     const verdictResult = automatic ?? result;
     if (!verdictResult) {
       return {
         ok: false,
+        evidenceSaved: Boolean(observedValue !== undefined || note),
         error:
-          "Cannot score automatically because no numeric threshold/value is available. Pass result: kept | missed | inconclusive.",
+          "Evidence was saved, but the bet cannot be scored automatically because no numeric threshold/value is available. Pass result: kept | missed | inconclusive.",
         successLine: describeThreshold(bet),
       };
     }
     if (automatic && result && result !== automatic) {
       return {
         ok: false,
-        error: `Automatic score is "${automatic}" based on observed ${value} vs threshold ${bet.thresholdValue}. Pass no result to accept it, or record more evidence first.`,
+        evidenceSaved: true,
+        error: `Automatic threshold comparison is "${automatic}" based on observed ${value} vs threshold ${bet.thresholdValue}. That comparison is not a causal proof. Pass no result to accept it, or add more evidence and score again.`,
         automatic,
       };
     }
@@ -66,7 +70,7 @@ export default defineTool({
       scoredBy: automatic ? "threshold" : "manual",
       successLine: describeThreshold(bet),
       nextStep:
-        "Ask the owner whether to continue, iterate (new threshold or date), or kill the work. Use close_bet. Killing requires human approval.",
+        "This verdict is a threshold comparison (or the owner's stated result), not proof that the change caused the metric move. Ask whether to continue, iterate, or kill. Use close_bet. Killing requires human approval.",
     };
   },
 });
